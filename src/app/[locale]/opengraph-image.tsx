@@ -1,8 +1,7 @@
-import { localizedShareImage } from "@sharadox/metadata-web-library/route";
-import { renderShareImage } from "@sharadox/template-client-web-library/component/share-image";
-import { LOCALES } from "@sharadox/template-client-web-library/content/locale";
-import { SITE } from "@sharadox/template-client-web-library/content/site";
+import { SITE } from "@sharadox/micael-pires-web-application/content/site";
+import { pageShareCard } from "@sharadox/micael-pires-web-application/utility/page-share-card";
 
-const share = localizedShareImage({ locales: LOCALES, alt: SITE.name, render: renderShareImage });
-export const { size, contentType, alt, generateStaticParams } = share;
-export default share.image;
+/** The home page's share card in each language: the name, its alt text the name too. */
+const card = pageShareCard("", SITE.name);
+export const { size, contentType, alt, generateStaticParams } = card;
+export default card.image;

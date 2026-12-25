@@ -1,24 +1,15 @@
-import { translate } from "@sharadox/internationalization-web-library/translate";
-import { PageFrame } from "@sharadox/template-client-web-library/component/page-frame";
-import { Section } from "@sharadox/template-client-web-library/component/section";
-import { SectionHeading } from "@sharadox/template-client-web-library/component/section-heading";
-import type { Locale } from "@sharadox/template-client-web-library/content/locale/type";
-import { NAVIGATION } from "@sharadox/template-client-web-library/content/navigation";
-import { SITE } from "@sharadox/template-client-web-library/content/site";
+import { Frame } from "@sharadox/micael-pires-web-application/component/frame";
+import { Home } from "@sharadox/micael-pires-web-application/component/home";
+import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 
-/** The home page: one section per navigation link. Replace them with the site's own design. */
+// The home page's metadata is the site's own (see the layout).
+export { generateMetadata } from "@sharadox/micael-pires-web-application/app/[locale]/layout";
+
 export default async function Page({ params }: PageProps<"/[locale]">) {
   const locale = (await params).locale as Locale;
-  const [about, contact] = NAVIGATION.links;
   return (
-    <PageFrame locale={locale}>
-      <Section id={about.id}>
-        <h1>{SITE.name}</h1>
-        <SectionHeading title={translate(about, locale)} text={translate(SITE.description, locale)} />
-      </Section>
-      <Section id={contact.id}>
-        <SectionHeading title={translate(contact, locale)} text={SITE.email} />
-      </Section>
-    </PageFrame>
+    <Frame locale={locale}>
+      <Home locale={locale} />
+    </Frame>
   );
 }

@@ -1,0 +1,34 @@
+// The space under the bar, the whole first screen; the mark sits in its middle.
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+}
+// The flat icon, exactly where and as big as the 3D one: half the screen's smaller side.
+.flat {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(50vw, 50svh);
+  height: min(50vw, 50svh);
+  color: var(--foreground);
+  transition: opacity 1.2s var(--ease);
+  svg {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+}
+.hidden {
+  opacity: 0;
+}
+:global(html[data-style-corner="square"]) .square,
+:global(html[data-style-corner="rounded"]) .rounded,
+:global(html[data-style-corner="circle"]) .circle,
+:global(html:not([data-style-corner])) .rounded {
+  display: block;
+}

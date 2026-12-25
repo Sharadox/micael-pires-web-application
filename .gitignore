@@ -11,3 +11,6 @@ test-results/
 playwright-report/
 turbo.json
 /coverage/
+# public/source/: the brand's files are copied there from @sharadox/micael-pires-brand-web-library on every install
+# (brand-asset-copy, brand-asset.json)
+/public/source/
