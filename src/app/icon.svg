@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The master icon: a full-bleed square, the mark centered at half its side. Replace the circle with the client's
+       mark (same rules), then run `pnpm application-icons`. -->
+  <rect width="512" height="512" fill="#111111"/>
+  <circle cx="256" cy="256" r="128" fill="#ffffff"/>
+</svg>
