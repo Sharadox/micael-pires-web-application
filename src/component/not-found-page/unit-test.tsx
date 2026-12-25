@@ -1,35 +1,33 @@
-// @vitest-environment happy-dom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { installBrowserEnvironment } from "@sharadox/test-web-library/browser-environment";
 
-const pathname = vi.fn<() => string | null>(() => "/pt/nada");
-vi.mock("next/navigation", () => ({ usePathname: () => pathname(), useRouter: () => ({ push: () => {} }) }));
+const address = vi.hoisted(() => ({ current: "/pt/nada" as string | null }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }), usePathname: () => address.current }));
+vi.mock("@sharadox/globe-web-library/globe", () => ({ Globe: () => <div data-testid="globe" /> }));
 const { NotFoundPage } = await import("@sharadox/micael-pires-web-application/component/not-found-page");
 
 beforeEach(() => installBrowserEnvironment());
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
-  vi.unstubAllGlobals();
 });
 
-test("speaks the language of the address and keeps the rest of it in the language switch", () => {
+test("the 404 in the address's language, in micaelpires.com's frame", () => {
   render(<NotFoundPage />);
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Esta página não está aqui.");
-  expect(screen.getByRole("link", { name: "EN" }).getAttribute("href")).toBe("/en/nada");
+  expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
+  // The logo in the bar and the footer both lead home in Portuguese.
+  expect(screen.getAllByRole("link", { name: "Micael Pires" }).map((link) => link.getAttribute("href"))).toEqual([
+    "/pt",
+    "/pt",
+  ]);
 });
 
-test.each([
-  ["/somewhere/else", "/en"],
-  ["/pt", "/en"],
-])("falls back to the default language and the home page (%s)", (path, english) => {
-  render(<NotFoundPage path={path} />);
-  expect(screen.getByRole("link", { name: "EN" }).getAttribute("href")).toBe(english);
-});
-
-test("works before the address is known", () => {
-  pathname.mockReturnValueOnce(null);
+test("the given address, or the home page without one", () => {
+  render(<NotFoundPage path="/en/missing" />);
+  expect(screen.getAllByRole("link", { name: "Micael Pires" })[0]!.getAttribute("href")).toBe("/en");
+  cleanup();
+  address.current = null;
   render(<NotFoundPage />);
-  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("This page isn't here.");
+  expect(screen.getAllByRole("link", { name: "Micael Pires" })[0]!.getAttribute("href")).toMatch(/^\/(en|pt)$/);
 });

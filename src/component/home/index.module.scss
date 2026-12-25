@@ -1,0 +1,14 @@
+// The first screen, under the fixed 64px bar: the logo floats in the middle of what is left.
+.home {
+  height: 100svh;
+  padding-top: 64px;
+}
+// Read by search engines and screen readers, not drawn.
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

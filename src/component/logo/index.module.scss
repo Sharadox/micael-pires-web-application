@@ -1,0 +1,17 @@
+// Every Sharadox family site's logo is 28px high (sharadox-web-library's Logo); only the chosen corner style shows.
+.logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--foreground);
+  svg {
+    display: none;
+    width: auto;
+    height: 28px;
+  }
+}
+:global(html[data-style-corner="square"]) .square,
+:global(html[data-style-corner="rounded"]) .rounded,
+:global(html[data-style-corner="circle"]) .circle,
+:global(html:not([data-style-corner])) .rounded {
+  display: block;
+}

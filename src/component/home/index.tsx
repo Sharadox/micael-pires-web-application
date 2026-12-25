@@ -1,0 +1,25 @@
+import { translate } from "@sharadox/internationalization-web-library/translate";
+import { FloatingLogo } from "@sharadox/micael-pires-web-application/component/floating-logo";
+import { markDrawings } from "@sharadox/micael-pires-web-application/content/mark";
+import { SITE } from "@sharadox/micael-pires-web-application/content/site";
+import type { HomeProperties } from "@sharadox/micael-pires-web-application/component/home/type";
+import styles from "./index.module.scss";
+
+/**
+ * The home page: the whole first screen under the bar, with nothing in it but the Micael Pires logo floating in 3D.
+ * Its heading and description are there for search engines, AI assistants and screen readers, not drawn.
+ *
+ * @example
+ * <Home locale="en" />
+ */
+export function Home({ locale }: HomeProperties) {
+  return (
+    <section className={styles.home} aria-labelledby="home-title">
+      <h1 id="home-title" className={styles.hidden}>
+        {SITE.name}
+      </h1>
+      <p className={styles.hidden}>{translate(SITE.description, locale)}</p>
+      <FloatingLogo drawings={markDrawings()} label={SITE.name} />
+    </section>
+  );
+}

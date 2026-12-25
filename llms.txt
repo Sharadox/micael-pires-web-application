@@ -1,0 +1,14 @@
+# micael-pires-web-application
+
+> The source of https://micaelpires.com, Micael Pires's website (founder of Sharadox): one page with his mark
+> floating in 3D, a privacy policy, English and Portuguese, every Sharadox style.
+
+- A thin Next.js App Router site: `src/app` route files call `@sharadox/sharadox-web-library` (bar, footer, privacy,
+  404), `@sharadox/animation-web-library` (the 3D mark), `@sharadox/micael-pires-brand-web-library` (logo and icons)
+  and `@sharadox/metadata-web-library` (metadata, sitemap, robots, manifest, share cards).
+- Configuration: `src/content/site` (name, address, indexable), `src/content/account` (the Sign In switch),
+  `src/content/privacy`.
+- Pages: `/en`, `/pt`, `/en/privacy`, `/pt/privacy`; files: `/llms.txt`, `/.well-known/security.txt`,
+  `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, brand files under `/source/`.
+- Commands: `pnpm verify`, `pnpm test:unit`, `pnpm test:end-to-end`.
+- License: Sharadox Verifiable Source License (LICENSE.md).
