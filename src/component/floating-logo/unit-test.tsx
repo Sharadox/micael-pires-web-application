@@ -14,6 +14,10 @@ vi.mock("next/dynamic", () => ({
     };
   },
 }));
+const rendering = vi.hoisted(() => ({ software: false }));
+vi.mock("@sharadox/micael-pires-web-application/utility/software-rendering", () => ({
+  softwareRendering: () => rendering.software,
+}));
 const { FloatingLogo, MATERIAL } = await import("@sharadox/micael-pires-web-application/component/floating-logo");
 
 const DRAWINGS = { square: "<svg>square</svg>", rounded: "<svg>rounded</svg>", circle: "<svg>circle</svg>" };
@@ -25,6 +29,7 @@ beforeEach(() => {
   vi.useFakeTimers();
 });
 afterEach(() => {
+  rendering.software = false;
   cleanup();
   vi.useRealTimers();
   vi.restoreAllMocks();
@@ -104,4 +109,12 @@ test("a style it doesn't know draws the rounded icon in silver", async () => {
   render(<FloatingLogo drawings={DRAWINGS} label="Micael Pires" />);
   await act(async () => vi.advanceTimersByTime(250));
   expect(last()).toMatchObject({ svg: "<svg>rounded</svg>", material: MATERIAL.dark });
+});
+
+test("WebGL drawn on the processor keeps the flat icon: an animated scene would hold the page up", async () => {
+  rendering.software = true;
+  render(<FloatingLogo drawings={DRAWINGS} label="Micael Pires" />);
+  await act(async () => vi.advanceTimersByTime(250));
+  expect(screen.queryByTestId("scene")).toBeNull();
+  expect(screen.getByRole("img", { name: "Micael Pires" })).toBeTruthy();
 });

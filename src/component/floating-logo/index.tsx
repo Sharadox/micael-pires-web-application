@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useStyle } from "@sharadox/style-web-library/use-style";
 import { classNames } from "@sharadox/web-library/class-name";
+import { softwareRendering } from "@sharadox/micael-pires-web-application/utility/software-rendering";
 import { CORNER_STYLES } from "@sharadox/sharadox-web-library/content/style";
 import { IconCircleBlackBrand } from "@sharadox/micael-pires-brand-web-library/icon/circle/black/brand";
 import { IconRoundedBlackBrand } from "@sharadox/micael-pires-brand-web-library/icon/rounded/black/brand";
@@ -27,7 +28,7 @@ const SHARE = 0.5;
  * screen, in the corner and color styles chosen. The flat icon is there from the first paint, the same size and place
  * (no layout shift, no spinner); the 3D scene loads once the browser is idle and fades in over it as the flat one
  * fades out. It faces the pointer when near, can be grabbed and spun, and holds still with reduced motion
- * (animation-web-library's FloatingMarkScene). Without WebGL the flat icon stays.
+ * (animation-web-library's FloatingMarkScene). Without WebGL, or with WebGL drawn on the processor, the flat icon stays.
  *
  * @example
  * <FloatingLogo drawings={markDrawings()} label="Micael Pires" />
@@ -42,7 +43,8 @@ export function FloatingLogo({ drawings, label }: FloatingLogoProperties) {
   const scheme = CORNER_STYLES.groups[0]!.options.find((option) => option.name === color)?.scheme ?? "dark";
   useEffect(() => {
     // The 3D scene waits for the page to settle, so it never delays what the visitor sees first.
-    const load = () => setReady(true);
+    // Drawn on the processor, the scene would keep it busy every frame: the flat icon stays instead.
+    const load = () => setReady(!softwareRendering());
     const idle = window.requestIdleCallback?.(load, { timeout: 1500 }) ?? window.setTimeout(load, 200);
     // Half the screen's smaller side, as a share of the box's smaller side (the box is the space under the bar).
     const measure = () => {

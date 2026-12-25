@@ -94,9 +94,25 @@ test("nothing on the first screen but the logo, half the screen's smaller side, 
   }
 });
 
+/** The test browsers draw WebGL in software (no graphics card), where the site keeps the flat logo: pretend one. */
+const GRAPHICS_CARD = () => {
+  const read = WebGLRenderingContext.prototype.getParameter;
+  WebGLRenderingContext.prototype.getParameter = function (this: WebGLRenderingContext, parameter: number) {
+    return parameter === 0x9246 ? "Test Graphics Card" : read.call(this, parameter);
+  };
+};
+
+test("without a graphics card the flat logo stays, and no 3D scene keeps the processor busy", async ({ page }) => {
+  await page.goto("/en");
+  await page.waitForTimeout(2500);
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(page.getByRole("img", { name: SITE.name })).toBeVisible();
+});
+
 test("the 3D logo replaces the flat one once it starts, and holds still with reduced motion", async ({ browser }) => {
   for (const reducedMotion of ["no-preference", "reduce"] as const) {
     const context = await browser.newContext({ reducedMotion });
+    await context.addInitScript(GRAPHICS_CARD);
     const page = await context.newPage();
     await page.goto("/en");
     await expect(page.locator("canvas")).toBeAttached({ timeout: 15000 });
@@ -108,6 +124,7 @@ test("the 3D logo replaces the flat one once it starts, and holds still with red
 });
 
 test("no layout shift while the 3D logo loads", async ({ page }) => {
+  await page.addInitScript(GRAPHICS_CARD);
   await page.goto("/en");
   await expect(page.locator("canvas")).toBeAttached({ timeout: 15000 });
   await page.waitForTimeout(2500);
