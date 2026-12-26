@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/micael-pires-web-application`, newest first.
 
+## 0.1.3
+
+Sharadox's newest bar and footer: 14 px icons, the language switch in the phone menu, the cookie notice shown at once.
+
 ## 0.1.2
 
 The home page draws sharadox.com's hero blueprint (sharadox-web-library's HeroGuide: dashed guides and light running along them) behind the 3D logo.
