@@ -4,6 +4,12 @@
   "files": [
     "icon/rounded/black/brand/add/background/square/black/background/192x192.png",
     "icon/rounded/black/brand/add/background/square/black/background/512x512.png",
-    "icon/rounded/black/brand/add/background/square/black/background/index.png"
+    "icon/rounded/black/brand/add/background/square/black/background/index.png",
+    "icon/square/black/brand/index.svg",
+    "icon/square/white/brand/index.svg",
+    "icon/rounded/black/brand/index.svg",
+    "icon/rounded/white/brand/index.svg",
+    "icon/circle/black/brand/index.svg",
+    "icon/circle/white/brand/index.svg"
   ]
 }

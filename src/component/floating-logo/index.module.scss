@@ -19,18 +19,30 @@
   height: min(50vw, 50svh);
   color: var(--foreground);
   transition: opacity 1.2s var(--ease);
-  svg {
-    display: none;
+  .icon {
+    display: block;
     width: 100%;
     height: 100%;
+    background: url("/source/icon/rounded/black/brand/index.svg") center / contain no-repeat;
   }
 }
 .hidden {
   opacity: 0;
 }
-:global(html[data-style-corner="square"]) .square,
-:global(html[data-style-corner="rounded"]) .rounded,
-:global(html[data-style-corner="circle"]) .circle,
-:global(html:not([data-style-corner])) .rounded {
-  display: block;
+// The brand's icon for each corner style, white on the dark color styles and black on the light ones.
+@each $corner in square, rounded, circle {
+  @each $color in black, white {
+    :global(html[data-style-corner="#{$corner}"][data-style-color="#{$color}"]) .icon {
+      background-image: url("/source/icon/#{$corner}/#{$color}/brand/index.svg");
+    }
+  }
+}
+:global(html[data-style-color="white"]:not([data-style-corner])) .icon {
+  background-image: url("/source/icon/rounded/white/brand/index.svg");
+}
+:global(html[data-style-corner="square"]:not([data-style-color])) .icon {
+  background-image: url("/source/icon/square/black/brand/index.svg");
+}
+:global(html[data-style-corner="circle"]:not([data-style-color])) .icon {
+  background-image: url("/source/icon/circle/black/brand/index.svg");
 }
