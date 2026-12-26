@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/micael-pires-web-application`, newest first.
 
+## 0.1.2
+
+The home page draws sharadox.com's hero blueprint (sharadox-web-library's HeroGuide: dashed guides and light running along them) behind the 3D logo.
+
 ## 0.1.1
 
 The home page sits in Sharadox's grid frame (its Section's side rails, meeting the footer's crosses), like every Sharadox page.
