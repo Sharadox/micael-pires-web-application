@@ -1,6 +1,8 @@
 // The space under the bar, the whole first screen; the mark sits in its middle.
 .stage {
   position: relative;
+  // Above the hero's blueprint guides.
+  z-index: 1;
   width: 100%;
   height: 100%;
 }
