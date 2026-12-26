@@ -41,11 +41,15 @@ describeShareCards({
 
 describeInstallability("/en");
 
-describeLocaleMemory({
-  browserLocale: "pt-PT",
-  automaticPath: "/pt",
-  switchName: "Idioma",
-  pick: { link: "EN", path: "/en" },
+test.describe(() => {
+  // Below 720px the language switch sits in the menu (as on sharadox.com); the desktop run covers remembering it.
+  test.skip(({ isMobile }) => isMobile, "the language switch is in the menu on phones");
+  describeLocaleMemory({
+    browserLocale: "pt-PT",
+    automaticPath: "/pt",
+    switchName: "Idioma",
+    pick: { link: "EN", path: "/en" },
+  });
 });
 
 describeStyleMemory({
