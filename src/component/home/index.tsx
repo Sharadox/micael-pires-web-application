@@ -1,3 +1,4 @@
+import { Section } from "@sharadox/sharadox-web-library/component/section";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { FloatingLogo } from "@sharadox/micael-pires-web-application/component/floating-logo";
 import { markDrawings } from "@sharadox/micael-pires-web-application/content/mark";
@@ -6,7 +7,8 @@ import type { HomeProperties } from "@sharadox/micael-pires-web-application/comp
 import styles from "./index.module.scss";
 
 /**
- * The home page: the whole first screen under the bar, with nothing in it but the Micael Pires logo floating in 3D.
+ * The home page: the whole first screen under the bar, in Sharadox's grid frame (its Section's side rails; the
+ * footer's crosses mark where they meet it), with nothing in it but the Micael Pires logo floating in 3D.
  * Its heading and description are there for search engines, AI assistants and screen readers, not drawn.
  *
  * @example
@@ -14,12 +16,12 @@ import styles from "./index.module.scss";
  */
 export function Home({ locale }: HomeProperties) {
   return (
-    <section className={styles.home} aria-labelledby="home-title">
+    <Section className={styles.home} padded={false} crosses={false}>
       <h1 id="home-title" className={styles.hidden}>
         {SITE.name}
       </h1>
       <p className={styles.hidden}>{translate(SITE.description, locale)}</p>
       <FloatingLogo drawings={markDrawings()} label={SITE.name} />
-    </section>
+    </Section>
   );
 }
