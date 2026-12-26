@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0
+
+- micaelpires.com's own site: the Micael Pires mark floating in 3D (animation-web-library) at half the screen's
+  smaller side, Sharadox's bar and footer with the Micael Pires logo, the color and corner styles, English and
+  Portuguese, the privacy policy and cookie panel, full metadata, share cards, JSON-LD (Person, WebSite), sitemap,
+  robots, llms.txt, security.txt and the installable manifest from the brand library.
