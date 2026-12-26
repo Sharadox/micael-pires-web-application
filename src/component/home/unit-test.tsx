@@ -18,3 +18,12 @@ test("the floating logo and, for readers and search engines, the name as the hea
   expect(logo.dataset.label).toBe("Micael Pires");
   expect(logo.dataset.corners).toBe("square,rounded,circle");
 });
+
+test("sits in Sharadox's grid frame like every page: the section's side rails, its own height and no padding", () => {
+  const { container } = render(<Home locale="pt" />);
+  const section = container.querySelector("section")!;
+  // Sharadox's Section draws the top line that meets the rails; the rails themselves are its stylesheet's.
+  expect(section.querySelector(":scope > span[aria-hidden]")).toBeTruthy();
+  expect(section.className).toMatch(/section/);
+  expect(section.className).not.toMatch(/padded/);
+});
