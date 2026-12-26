@@ -27,3 +27,15 @@ test("sits in Sharadox's grid frame like every page: the section's side rails, i
   expect(section.className).toMatch(/section/);
   expect(section.className).not.toMatch(/padded/);
 });
+
+test("draws sharadox.com's hero blueprint behind the logo: the dashed guides and the light running along them", () => {
+  const { container } = render(<Home locale="en" />);
+  const section = container.querySelector("section")!;
+  const guide = section.querySelector(":scope > div[aria-hidden]")!;
+  expect(guide.className).toMatch(/guide/);
+  expect(guide.querySelectorAll("span[class*='column']")).toHaveLength(5);
+  expect(guide.querySelectorAll("span[class*='row']")).toHaveLength(3);
+  expect(guide.querySelectorAll("span[class*='beam']")).toHaveLength(4);
+  // The logo comes after it, so it is drawn on top.
+  expect(guide.compareDocumentPosition(screen.getByTestId("logo")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});

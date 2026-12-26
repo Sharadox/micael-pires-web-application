@@ -1,3 +1,4 @@
+import { HeroGuide } from "@sharadox/sharadox-web-library/component/hero/guide";
 import { Section } from "@sharadox/sharadox-web-library/component/section";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { FloatingLogo } from "@sharadox/micael-pires-web-application/component/floating-logo";
@@ -8,7 +9,8 @@ import styles from "./index.module.scss";
 
 /**
  * The home page: the whole first screen under the bar, in Sharadox's grid frame (its Section's side rails; the
- * footer's crosses mark where they meet it), with nothing in it but the Micael Pires logo floating in 3D.
+ * footer's crosses mark where they meet it), with sharadox.com's hero blueprint (HeroGuide: dashed guides drawing themselves in, light running along them, held
+ * still with reduced motion) behind the Micael Pires logo floating in 3D.
  * Its heading and description are there for search engines, AI assistants and screen readers, not drawn.
  *
  * @example
@@ -21,6 +23,7 @@ export function Home({ locale }: HomeProperties) {
         {SITE.name}
       </h1>
       <p className={styles.hidden}>{translate(SITE.description, locale)}</p>
+      <HeroGuide />
       <FloatingLogo drawings={markDrawings()} label={SITE.name} />
     </Section>
   );
