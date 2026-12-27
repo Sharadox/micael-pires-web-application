@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/micael-pires-web-application`, newest first.
 
+## 0.1.5
+
+Header logos by the owner's rule (2026-12-26): the plain owner logo, the same on phones, one link to the owner's home.
+
 ## 0.1.4
 
 The home page's flat logo is a CSS image of the brand's own file (preloaded for the first style), so phones count it as the largest paint at once instead of waiting for the 3D scene: mobile LCP back from 3.2 s to about 1.1 s, nothing visible changed.

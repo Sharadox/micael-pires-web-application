@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/micael-pires-web-application",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.34.9",
@@ -38,8 +38,8 @@
     "@sharadox/micael-pires-brand-web-library": "^0.2.0",
     "@sharadox/privacy-web-library": "^0.7.3",
     "@sharadox/scroll-web-library": "^0.7.4",
-    "@sharadox/sharadox-brand-web-library": "^0.5.0",
-    "@sharadox/sharadox-web-library": "^0.61.3",
+    "@sharadox/sharadox-brand-web-library": "0.7.0-development.49",
+    "@sharadox/sharadox-web-library": "0.62.0-development.290",
     "@sharadox/style-web-library": "^0.3.2",
     "@sharadox/web-library": "^0.12.1",
     "geist": "^1.10.0",
