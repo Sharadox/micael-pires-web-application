@@ -120,11 +120,30 @@ test("the 3D logo replaces the flat one once it starts, and holds still with red
     const page = await context.newPage();
     await page.goto("/en");
     await expect(page.locator("canvas")).toBeAttached({ timeout: 15000 });
-    await expect(page.locator("main div:has(> svg)").first()).toHaveCSS("opacity", "0", {
+    await expect(page.locator('main div:has(> span[class*="icon"])')).toHaveCSS("opacity", "0", {
       timeout: 15000,
     });
     await context.close();
   }
+});
+
+test("on a phone the flat logo is the page's largest paint, at the first paint, before any 3D scene", async ({
+  page,
+}, info) => {
+  // Wider, the same small file over a larger box is too plain for browsers to count as a paint (under 0.05 bits per
+  // pixel), and the bar's words are the largest paint, at once.
+  test.skip(info.project.name !== "phone");
+  await page.goto("/en");
+  const paint = await page.evaluate(
+    () =>
+      new Promise<{ name: string | null; time: number }>((resolve) =>
+        new PerformanceObserver((list) => {
+          const entry = list.getEntries().at(-1) as PerformanceEntry & { element: Element | null };
+          resolve({ name: entry.element?.parentElement?.getAttribute("aria-label") ?? null, time: entry.startTime });
+        }).observe({ type: "largest-contentful-paint", buffered: true }),
+      ),
+  );
+  expect(paint.name).toBe(SITE.name);
 });
 
 test("no layout shift while the 3D logo loads", async ({ page }) => {

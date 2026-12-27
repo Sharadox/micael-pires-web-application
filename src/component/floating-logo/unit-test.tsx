@@ -14,6 +14,11 @@ vi.mock("next/dynamic", () => ({
     };
   },
 }));
+const preloaded = vi.hoisted(() => [] as unknown[][]);
+vi.mock("react-dom", async (original) => ({
+  ...(await original<typeof import("react-dom")>()),
+  preload: (...parameters: unknown[]) => preloaded.push(parameters),
+}));
 const rendering = vi.hoisted(() => ({ software: false }));
 vi.mock("@sharadox/micael-pires-web-application/utility/software-rendering", () => ({
   softwareRendering: () => rendering.software,
@@ -41,7 +46,10 @@ afterEach(() => {
 
 test("shows the flat icon at once, named, and the 3D scene only once the browser is idle", async () => {
   const { container } = render(<FloatingLogo drawings={DRAWINGS} label="Micael Pires" />);
-  expect(screen.getByRole("img", { name: "Micael Pires" }).querySelectorAll("svg")).toHaveLength(3);
+  // An image from the first paint (a CSS image, not inline SVG): the page's largest paint, as nothing else on the
+  // first screen is text or an image.
+  expect(screen.getByRole("img", { name: "Micael Pires" }).querySelectorAll("svg")).toHaveLength(0);
+  expect(screen.getByRole("img", { name: "Micael Pires" }).children).toHaveLength(1);
   expect(screen.queryByTestId("scene")).toBeNull();
   await act(async () => vi.advanceTimersByTime(250));
   expect(screen.getByTestId("scene")).toBeTruthy();
@@ -117,4 +125,28 @@ test("WebGL drawn on the processor keeps the flat icon: an animated scene would 
   await act(async () => vi.advanceTimersByTime(250));
   expect(screen.queryByTestId("scene")).toBeNull();
   expect(screen.getByRole("img", { name: "Micael Pires" })).toBeTruthy();
+});
+
+test("draws each corner and color style's flat icon from the brand's own files, all served by the site", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const { compile } = await import("sass");
+  const styles = compile(`${process.cwd()}/src/component/floating-logo/index.module.scss`).css;
+  const assets = JSON.parse(readFileSync(`${process.cwd()}/brand-asset.json`, "utf8")) as {
+    files: string[];
+  };
+  for (const corner of ["square", "rounded", "circle"])
+    for (const color of ["black", "white"]) {
+      const file = `icon/${corner}/${color}/brand/index.svg`;
+      expect(styles).toContain(`/source/${file}`);
+      expect(assets.files).toContain(file);
+      expect(existsSync(`${process.cwd()}/public/source/${file}`)).toBe(true);
+    }
+});
+
+test("asks for the first style's flat icon with the page, so the largest paint never waits for the stylesheet", () => {
+  render(<FloatingLogo drawings={DRAWINGS} label="Micael Pires" />);
+  expect(preloaded).toContainEqual([
+    "/source/icon/rounded/black/brand/index.svg",
+    { as: "image", fetchPriority: "high" },
+  ]);
 });

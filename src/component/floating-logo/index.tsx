@@ -1,13 +1,11 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import { useStyle } from "@sharadox/style-web-library/use-style";
 import { classNames } from "@sharadox/web-library/class-name";
 import { softwareRendering } from "@sharadox/micael-pires-web-application/utility/software-rendering";
 import { CORNER_STYLES } from "@sharadox/sharadox-web-library/content/style";
-import { IconCircleBlackBrand } from "@sharadox/micael-pires-brand-web-library/icon/circle/black/brand";
-import { IconRoundedBlackBrand } from "@sharadox/micael-pires-brand-web-library/icon/rounded/black/brand";
-import { IconSquareBlackBrand } from "@sharadox/micael-pires-brand-web-library/icon/square/black/brand";
 import type { Corner } from "@sharadox/micael-pires-web-application/content/mark";
 import type { FloatingLogoProperties } from "@sharadox/micael-pires-web-application/component/floating-logo/type";
 import styles from "./index.module.scss";
@@ -19,6 +17,9 @@ export const MATERIAL = {
   dark: { color: "#ffffff", metalness: 1, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.2 },
   light: { color: "#1f1f1f", metalness: 0.85, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15 },
 } as const;
+
+/** The flat icon of the styles a first visit opens in (Black, Rounded): the page's largest paint. */
+const FIRST_ICON = "/source/icon/rounded/black/brand/index.svg";
 
 /** The mark's size: half the smaller side of the screen. */
 const SHARE = 0.5;
@@ -34,6 +35,8 @@ const SHARE = 0.5;
  * <FloatingLogo drawings={markDrawings()} label="Micael Pires" />
  */
 export function FloatingLogo({ drawings, label }: FloatingLogoProperties) {
+  // The first visit's style (Black, Rounded): its icon is asked for with the page, not after the stylesheet.
+  preload(FIRST_ICON, { as: "image", fetchPriority: "high" });
   const box = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [started, setStarted] = useState(false);
@@ -67,9 +70,9 @@ export function FloatingLogo({ drawings, label }: FloatingLogoProperties) {
         // Once the 3D logo is drawn it carries the name; the faded flat one is then only decoration.
         {...(started ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
       >
-        <IconSquareBlackBrand fill="currentColor" className={styles.square} />
-        <IconRoundedBlackBrand fill="currentColor" className={styles.rounded} />
-        <IconCircleBlackBrand fill="currentColor" className={styles.circle} />
+        {/* A CSS image of the brand's own file for the corner and color styles chosen, not inline SVG: browsers
+            count it as the page's largest paint, at the first paint, instead of the 3D scene arriving later. */}
+        <span className={styles.icon} />
       </div>
       {ready && (
         <FloatingMarkScene
