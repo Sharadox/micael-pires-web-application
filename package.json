@@ -78,7 +78,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "turbo": "^2.11.18",
     "typedoc": "^0.28.20",
     "typescript": "6.0.3",
